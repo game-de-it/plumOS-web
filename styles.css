@@ -2,6 +2,8 @@
   --sans: "Hiragino Sans", "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --display: "Avenir Next", "Hiragino Sans", "Noto Sans JP", sans-serif;
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --index-background: #111718;
+  --index-border: #384946;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -30,11 +32,11 @@ body.design-b {
 }
 body.design-c {
   color-scheme: dark;
-  --bg: #111718;
+  --bg: var(--index-background);
   --surface: #192222;
   --ink: #e7f0ec;
   --muted: #aabeb7;
-  --line: #384946;
+  --line: var(--index-border);
   --accent: #8ce5c2;
   --accent-bg: #233b35;
 }
@@ -68,12 +70,15 @@ img { display: block; max-width: 100%; }
   font: 800 1.6rem/1 var(--display);
   letter-spacing: -.075em;
 }
-.wordmark i {
-  width: 15px;
-  height: 15px;
-  border-radius: 60% 44% 58% 44%;
-  background: var(--accent);
-  transform: rotate(-20deg);
+.wordmark-plum {
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: .125rem;
+  border: 1px solid var(--index-border);
+  border-radius: 28%;
+  background: var(--index-background);
+  image-rendering: pixelated;
 }
 .header-inner nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem clamp(.75rem, 2.1vw, 2rem); }
 .header-inner nav a, .header-actions a, .footer-inner > a:last-child {
@@ -164,8 +169,7 @@ img { display: block; max-width: 100%; }
 .home-sections strong { color: var(--accent); }
 .home-sections span { color: var(--muted); }
 
-.design-b .profile-link, .design-b .wordmark i { border-radius: 0; }
-.design-b .wordmark i { transform: rotate(45deg); width: 12px; height: 12px; }
+.design-b .profile-link { border-radius: 0; }
 .catalog-hero { padding-top: clamp(2.4rem, 5vw, 4.5rem); }
 .catalog-heading { display: grid; grid-template-columns: 1.4fr .65fr; align-items: end; gap: 2rem; }
 .catalog-heading h1 {
@@ -219,7 +223,6 @@ img { display: block; max-width: 100%; }
 .catalog-nav span { color: var(--accent); font: 700 .875rem var(--mono); margin-left: .15rem; }
 
 .design-c .profile-link { border-radius: 2px; }
-.design-c .wordmark i { border-radius: 1px; width: 11px; height: 11px; transform: none; }
 .index-hero {
   background: repeating-linear-gradient(90deg, #7de0bc0b 0 1px, transparent 1px 80px) #17201f;
   border-bottom: 1px solid var(--line);

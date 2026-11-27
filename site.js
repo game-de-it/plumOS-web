@@ -92,11 +92,12 @@ if (page === "home" && Object.hasOwn(pagePaths, legacyDestination)) {
 
 function renderSite() {
   const oppositeUrl = pageUrl(page, otherLanguage);
+  const wordmark = `<a class="wordmark" href="${pageUrl("home")}" aria-label="plumOS — ${copy.home}"><img class="wordmark-plum" src="${assetUrl("plum-mark-outline")}" width="36" height="36" alt="">plumOS</a>`;
   const header = `
     <a class="skip-link" href="#main">${copy.skip}</a>
     <header class="site-header">
       <div class="shell header-inner">
-        <a class="wordmark" href="${pageUrl("home")}" aria-label="plumOS — ${copy.home}"><i aria-hidden="true"></i>plumOS</a>
+        ${wordmark}
         <nav aria-label="${copy.navigation}">
           ${Object.keys(pagePaths).map((destination) => `<a href="${pageUrl(destination)}"${destination === page ? ' aria-current="page"' : ""}>${copy[destination]}</a>`).join("")}
         </nav>
@@ -108,7 +109,7 @@ function renderSite() {
     </header>`;
 
   const footer = `<footer class="site-footer"><div class="shell footer-inner">
-    <a class="wordmark" href="${pageUrl("home")}" aria-label="plumOS — ${copy.home}"><i aria-hidden="true"></i>plumOS</a>
+    ${wordmark}
     <a href="https://github.com/game-de-it">game-de-it on GitHub</a>
   </div></footer>`;
 
