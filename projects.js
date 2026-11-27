@@ -112,12 +112,12 @@ const projectGroups = {
     {
       repo: "last-emulator-web", name: "Last Emulator", device: "MustardOS / plumOS-RN", image: "voxel-last-emulator",
       fact: ["format", ["Science-fiction visual novel · Pyxel build", "SFビジュアルノベル・Pyxel版"]],
-      reference: "releases", guideLabel: "releases"
+      website: "https://game-de-it.github.io/last-emulator-web/en/"
     },
     {
       repo: "Bit-Rate-Rush", name: "Bit-Rate-Rush", device: "plumOS-Bubble / Pyxel 2.9.3", image: "voxel-bit-rate-rush",
       fact: ["format", ["Survival action RPG · .pyxapp", "サバイバルアクションRPG・.pyxapp"]],
-      guides: ["README.en.md", "README.md"]
+      website: "https://game-de-it.github.io/bit-rate-rush-web/index.html"
     },
     {
       repo: "pfe", name: "PFE", device: "ROCKNIX / plumOS", image: "voxel-pfe",

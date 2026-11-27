@@ -35,6 +35,7 @@ const copy = {
     power: "Power", deviceTests: "Models listed in device tests", firstBoot: "First boot",
     requires: "Required firmware", emulation: "Emulation",
     userGuide: "User guide", deviceGuide: "Device support", overview: "Project overview", releases: "Releases",
+    officialWebsite: "Official website",
     searchLabel: "Search repositories", searchPlaceholder: "Device, SoC, or repository name",
     noResults: "No matching repositories.", brandImageAlt: "Four handhelds running plumOS-RK3566"
   },
@@ -65,6 +66,7 @@ const copy = {
     power: "電源管理", deviceTests: "実機確認の記載がある機種", firstBoot: "初回起動",
     requires: "必要なファームウェア", emulation: "エミュレーション",
     userGuide: "利用ガイド", deviceGuide: "機種別の対応状況", overview: "プロジェクト概要", releases: "リリース",
+    officialWebsite: "公式サイト",
     searchLabel: "リポジトリを検索", searchPlaceholder: "機種名、SoC、リポジトリ名",
     noResults: "一致するリポジトリがありません。", brandImageAlt: "plumOS-RK3566が動作する4台の携帯ゲーム機"
   }
@@ -222,8 +224,11 @@ function projectSection(group, renderProject) {
   </section>`;
 }
 
-function githubLink(item) {
-  return `<a class="repo-link" href="${repoRoot}${item.repo}" aria-label="${item.repo} — GitHub">GitHub</a>`;
+function projectLink(item) {
+  const url = item.website || repoRoot + item.repo;
+  const label = item.website ? copy.officialWebsite : "GitHub";
+  const name = item.website ? localized(item.name || item.repo) : item.repo;
+  return `<a class="repo-link" href="${url}" aria-label="${name} — ${label}">${label}</a>`;
 }
 
 function guideLink(item) {
@@ -256,7 +261,7 @@ function catalogCard(item) {
       <h3>${title}</h3>
       ${title !== item.repo ? `<p class="device-name">${item.repo}</p>` : ""}
       <dl class="project-facts">${facts.map(([label, value]) => `<div><dt>${copy[label]}</dt><dd>${value}</dd></div>`).join("")}</dl>
-      <div class="card-links">${item.install || item.guides || item.reference ? guideLink(item) : ""}${githubLink(item)}</div>
+      <div class="card-links">${item.install || item.guides || item.reference ? guideLink(item) : ""}${projectLink(item)}</div>
     </div>
   </article>`;
 }
@@ -269,7 +274,7 @@ function repositoryRow(item) {
       ${item.device ? `<p class="device-name">${localized(item.device)}</p>` : ""}
       ${item.chip ? `<span class="chip">${item.chip}</span>` : ""}
       ${detail ? `<dl class="index-detail"><dt>${copy[detail[0]]}</dt><dd>${localized(detail[1])}</dd></dl>` : ""}
-      ${githubLink(item)}
+      ${projectLink(item)}
     </div>
   </article>`;
 }
