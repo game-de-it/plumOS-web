@@ -15,6 +15,7 @@ const copy = {
     handhelds: "Gaming handhelds", music: "Music players", related: "Related projects",
     resources: "Handheld resources", resourceTypes: "Device files and source code", archive: "Legacy plumOS",
     archiveNote: "Support and updates have ended for these projects.",
+    originalLogoCredit: "Original plum logo by JL",
     browseDevices: "Browse devices", searchRepositories: "Search repositories",
     catalogHeading: "Find your<br>device", catalogIntro: "Supported models, installation methods and ROM/BIOS storage",
     catalogBootClaim: "plumOS can boot in approximately 8.6 seconds on any supported device.",
@@ -44,6 +45,7 @@ const copy = {
     handhelds: "携帯ゲーム機", music: "音楽プレイヤー", related: "関連プロジェクト",
     resources: "ハンドヘルド資料", resourceTypes: "機種別ファイルと開発用ソース", archive: "旧plumOS",
     archiveNote: "旧plumOSのサポートと更新は終了しています。",
+    originalLogoCredit: "初代すももロゴ制作 JLさん",
     browseDevices: "対応機種を見る", searchRepositories: "リポジトリを探す",
     catalogHeading: "対応機種から<br>plumOSを探す", catalogIntro: "対応機種と導入方法、ROM/BIOSの格納先",
     catalogBootClaim: "plumOSはどの機種でも約8.6秒で起動することができます",
@@ -110,7 +112,10 @@ function renderSite() {
 
   const footer = `<footer class="site-footer"><div class="shell footer-inner">
     ${wordmark}
-    <a href="https://github.com/game-de-it">game-de-it on GitHub</a>
+    <div class="footer-details">
+      <p>${copy.originalLogoCredit} <a href="https://x.com/JL_0w0">@JL_0w0</a></p>
+      <a href="https://github.com/game-de-it">game-de-it on GitHub</a>
+    </div>
   </div></footer>`;
 
   const renderPage = { home: home, devices: catalog, repositories: repositoryIndex };
