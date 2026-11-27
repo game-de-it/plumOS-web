@@ -21,7 +21,7 @@ const projectGroups = {
       fact: ["controls", ["Four function keys", "4つの機能キー"]]
     },
     {
-      repo: "plumOS-Bubble", device: "GKD Bubble", chip: "RK3566", install: "sdImage", image: "catalog-gkd-bubble",
+      repo: "plumOS-Bubble", device: "GKD Bubble", chip: "RK3566", install: "sdImage", image: "catalog-gkd-bubble-ggfe",
       romStorage: { card: "sd1Fat", volume: "PLUMOS", secondary: "sd2Preferred" },
       fact: ["frontend", ["Dedicated Game Gear frontend", "Game Gear専用フロントエンド"]]
     },
