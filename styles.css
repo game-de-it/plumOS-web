@@ -396,6 +396,9 @@ img { display: block; max-width: 100%; }
   text-underline-offset: .23em;
 }
 .card-photo { width: 100%; aspect-ratio: 2.2; object-fit: cover; background: var(--accent-bg); }
+.card-photo-link { display: block; position: relative; }
+.card-photo-link:focus-visible { outline-offset: -3px; }
+.card-photo-link:hover .card-photo { filter: brightness(1.08); }
 .card-photo.photo-voxel { background: #fff; }
 .photo-v90s, .photo-v32, .photo-y1, .photo-y2 { object-position: center 36%; }
 .photo-gba-lcd { object-position: center 77%; }

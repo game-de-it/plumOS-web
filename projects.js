@@ -11,7 +11,7 @@ const projectGroups = {
       fact: ["display", "1024 × 768"]
     },
     {
-      repo: "plumOS-MF", device: "Miyoo Flip", chip: "RK3566", install: "sdArchive", image: "voxel-miyoo-flip",
+      repo: "plumOS-MF", device: "Miyoo Flip", chip: "RK3566", install: "sdArchive", image: "catalog-miyoo-flip",
       romStorage: { card: "sdCardFat" },
       fact: ["cardUse", ["One card for system and user data", "システムとデータは同じSDカード"]]
     },
@@ -21,7 +21,7 @@ const projectGroups = {
       fact: ["controls", ["Four function keys", "4つの機能キー"]]
     },
     {
-      repo: "plumOS-Bubble", device: "GKD Bubble", chip: "RK3566", install: "sdImage", image: "voxel-gkd-bubble",
+      repo: "plumOS-Bubble", device: "GKD Bubble", chip: "RK3566", install: "sdImage", image: "catalog-gkd-bubble",
       romStorage: { card: "sd1Fat", volume: "PLUMOS", secondary: "sd2Preferred" },
       fact: ["frontend", ["Dedicated Game Gear frontend", "Game Gear専用フロントエンド"]]
     },
@@ -31,7 +31,7 @@ const projectGroups = {
       fact: ["files", ["SFTP file transfer", "SFTPファイル転送"]]
     },
     {
-      repo: "plumOS-pixel2_v2", device: "GKD Pixel2", chip: "RK3326S", install: "sdImage", image: "voxel-gkd-pixel2",
+      repo: "plumOS-pixel2_v2", device: "GKD Pixel2", chip: "RK3326S", install: "sdImage", image: "catalog-gkd-pixel2",
       romStorage: { card: "sd1Fat", volume: "PLUMOS_USER" },
       fact: ["sdCard", ["16 GB or larger", "16 GB以上"]]
     },
@@ -41,7 +41,7 @@ const projectGroups = {
       fact: ["apps", ["Pyxel and file manager", "Pyxelとファイルマネージャー"]]
     },
     {
-      repo: "plumOS-MMF", device: "Miyoo Mini Flip", chip: "SSD202D", install: "sdArchive", branch: "master", image: "voxel-miyoo-mini-flip",
+      repo: "plumOS-MMF", device: "Miyoo Mini Flip", chip: "SSD202D", install: "sdArchive", branch: "master", image: "catalog-miyoo-mini-flip",
       romStorage: { card: "sdCardFat" },
       fact: ["power", ["Standby with timed shutdown", "待機とタイマーによる電源オフ"]]
     },
@@ -120,7 +120,7 @@ const projectGroups = {
       website: "https://game-de-it.github.io/bit-rate-rush-web/index.html"
     },
     {
-      repo: "pfe", name: "PFE", device: "ROCKNIX / plumOS", image: "voxel-pfe",
+      repo: "pfe", name: "PFE", device: "ROCKNIX / plumOS", image: "catalog-pfe",
       fact: ["frontend", ["Pyxel-based emulator launcher", "Pyxel製のエミュレーターランチャー"]],
       guides: ["README.md", "docs/ROCKNIX_JP.md"]
     },
@@ -129,17 +129,17 @@ const projectGroups = {
       fact: ["format", ["Gamepad-operated frontend for local LLMs", "ゲームパッドで操作するローカルLLMフロントエンド"]]
     },
     {
-      repo: "FunKey-OS", name: "FunKey-OS builds", device: "ANBERNIC RG Nano / miniGBA", image: "voxel-funkey-os",
+      repo: "FunKey-OS", name: "FunKey-OS builds", device: "ANBERNIC RG Nano / miniGBA", image: "catalog-funkey-os",
       fact: ["base", ["DrUm78’s FunKey-OS", "DrUm78版 FunKey-OS"]],
       reference: "releases", guideLabel: "releases"
     },
     {
       repo: "GKDpixel_StockOS_v2", name: ["GKD Pixel StockOS v2 customization", "GKD Pixel 純正OSのカスタム版 v2"], device: "GKD Pixel",
-      install: "sdImage", image: "voxel-gkd-pixel-stockos", fact: ["base", ["GKD Pixel stock OS", "GKD Pixel 純正OS"]],
+      install: "sdImage", image: "catalog-gkd-pixel-stockos", fact: ["base", ["GKD Pixel stock OS", "GKD Pixel 純正OS"]],
       guides: ["README_EN.md", "README.md"]
     },
     {
-      repo: "GPD-Pocket-POS", name: "GPD Pocket POS", device: ["Original GPD Pocket", "初代GPD Pocket"], image: "voxel-gpd-pocket-pos",
+      repo: "GPD-Pocket-POS", name: "GPD Pocket POS", device: ["Original GPD Pocket", "初代GPD Pocket"], image: "catalog-gpd-pocket-pos",
       fact: ["format", ["Pocket computer shell prototype", "小型PC向けの操作シェルの試作版"]]
     }
   ],

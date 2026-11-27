@@ -246,6 +246,10 @@ function romStorageLabel({ card, volume, secondary }) {
 function catalogCard(item) {
   const title = localized(item.name || item.device);
   const photoClass = item.image?.startsWith("voxel-") ? "photo-voxel" : `photo-${item.image}`;
+  const photo = item.image ? `<img class="card-photo ${photoClass}" src="${assetUrl(item.image)}" alt="" loading="lazy">` : "";
+  const linkedPhoto = photo && item.website
+    ? `<a class="card-photo-link" href="${item.website}" aria-label="${title} — ${copy.officialWebsite}">${photo}</a>`
+    : photo;
   const installNote = item.install === "sdArchive" ? copy.archiveInstallNote : copy.imageInstallNote;
   const facts = [
     item.name && item.device && ["platform", localized(item.device)],
@@ -256,7 +260,7 @@ function catalogCard(item) {
   ].filter(Boolean);
 
   return `<article class="project-card${item.image ? " has-photo" : ""}" id="${item.repo}">
-    ${item.image ? `<img class="card-photo ${photoClass}" src="${assetUrl(item.image)}" alt="" loading="lazy">` : ""}
+    ${linkedPhoto}
     <div class="card-body">
       <h3>${title}</h3>
       ${title !== item.repo ? `<p class="device-name">${item.repo}</p>` : ""}
