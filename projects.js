@@ -110,12 +110,12 @@ const projectGroups = {
       guides: ["docs/usage.md", "docs/usage.ja.md"]
     },
     {
-      repo: "last-emulator-web", name: "Last Emulator", device: "MustardOS / plumOS-RN", image: "voxel-last-emulator",
+      repo: "last-emulator-web", name: "Last Emulator", device: "MustardOS / plumOS-RN", image: "last-emulator-screenshot",
       fact: ["format", ["Science-fiction visual novel · Pyxel build", "SFビジュアルノベル・Pyxel版"]],
       website: "https://game-de-it.github.io/last-emulator-web/en/"
     },
     {
-      repo: "Bit-Rate-Rush", name: "Bit-Rate-Rush", device: "plumOS-Bubble / Pyxel 2.9.3", image: "voxel-bit-rate-rush",
+      repo: "Bit-Rate-Rush", name: "Bit-Rate-Rush", device: "plumOS-Bubble / Pyxel 2.9.3", image: "bit-rate-rush-screenshot",
       fact: ["format", ["Survival action RPG · .pyxapp", "サバイバルアクションRPG・.pyxapp"]],
       website: "https://game-de-it.github.io/bit-rate-rush-web/index.html"
     },
