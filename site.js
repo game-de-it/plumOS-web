@@ -153,7 +153,7 @@ function home() {
     </div>
   </section>
   <nav class="shell home-sections" aria-label="${copy.categories}">
-    <a href="${pageUrl("devices", language, "#music")}"><strong>${copy.music}</strong><span>Innioasis Y1 · Y2</span></a>
+    <a href="${pageUrl("devices", language, "#music")}"><strong>${copy.music}</strong><span>Innioasis Y1 · Y2 · HIDIZS AP30</span></a>
     <a href="${pageUrl("devices", language, "#related")}"><strong>${copy.related}</strong><span>RetroS3 Watch · Playload Handheld · GAFE</span></a>
     <a href="${pageUrl("repositories", language, "#resources")}"><strong>${copy.resources}</strong><span>${copy.resourceTypes}</span></a>
     <a href="${pageUrl("repositories", language, "#archive")}"><strong>${copy.archive}</strong><span>${copy.archiveNote}</span></a>

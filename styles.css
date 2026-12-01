@@ -406,6 +406,7 @@ img { display: block; max-width: 100%; }
 #music .project-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 #music .has-photo { display: grid; grid-template-columns: minmax(105px, 32%) 1fr; }
 #music .card-photo { height: 100%; min-height: 170px; }
+#music .photo-ap30 { object-fit: contain; background: #171b1e; }
 .design-b .project-card { border-radius: 0; container-type: inline-size; }
 .design-b .project-section { margin-top: clamp(1.85rem, 4vw, 3.4rem); }
 .design-b .project-list { gap: 10px; }

@@ -76,6 +76,11 @@ const projectGroups = {
       repo: "plumOS-Y2", device: "Innioasis Y2", image: "y2",
       fact: ["requires", ["Stock firmware 3.2.8 layout", "純正ファームウェア 3.2.8の構成"]],
       guides: ["README.md", "README_JA.md"], guideLabel: "overview"
+    },
+    {
+      repo: "plumOS-AP30", device: "HIDIZS AP30 Music Boy", image: "ap30",
+      fact: ["format", ["Local music playback · GB, GBC, Game Gear and NES emulation", "ローカル音楽再生・GB／GBC／ゲームギア／ファミコン（NES）エミュレーション"]],
+      guides: ["docs/user-guide.md", "docs/user-guide.ja.md"]
     }
   ],
   related: [
