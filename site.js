@@ -149,14 +149,20 @@ function releaseList() {
     const url = repoRoot + repo + "/releases/tag/" + encodeURIComponent(tag);
     const version = tag.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
     return `<li><a href="${url}">
-      <strong>${localized(item.name || item.device)}</strong>
+      <img src="${assetUrl(item.image)}" alt="">
+      <strong>${repo === "plumOS-RK3566" ? repo : localized(item.name || item.device)}</strong>
       <span class="release-version">${version}</span>
       <time datetime="${published}">${dates.format(new Date(published))}</time>
     </a></li>`;
   }).join("");
   if (!entries) return "";
   return `<section class="shell recent-releases" id="releases" aria-labelledby="releases-title">
-    <h2 id="releases-title">${copy.latest}</h2>
+    <h2 id="releases-title">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 3h9l10 10-9 9L3 12Z"/><circle cx="8" cy="8" r="1.4"/>
+      </svg>
+      ${copy.latest}
+    </h2>
     <ul>${entries}</ul>
   </section>`;
 }
@@ -197,8 +203,6 @@ function categoryNav(groups, cssClass) {
 
 function catalog() {
   const groups = ["handhelds", "music", "related"];
-  const featured = ["plumOS-mini-PLUS", "plumOS-A30", "plumOS-TRIMUI-S"]
-    .map((repo) => projectGroups.handhelds.find((item) => item.repo === repo));
   return `<section class="catalog-hero shell">
     <div class="catalog-heading">
       <div>
@@ -208,15 +212,9 @@ function catalog() {
       </div>
       <p class="intro">${copy.catalogIntro}</p>
     </div>
-    <div class="device-showcase">
-      ${featured.map((item) => `<a href="#${item.repo}" class="showcase-card">
-        <img src="${assetUrl(item.image)}" alt="">
-        <span><strong>${item.showcaseName || localized(item.device)}</strong><small>${item.chip}</small></span>
-      </a>`).join("")}
-    </div>
-    ${categoryNav([...groups, "resources"], "catalog-nav")}
   </section>
   ${releaseList()}
+  ${categoryNav([...groups, "resources"], "shell catalog-nav")}
   <div class="shell">${groups.map((group) => projectSection(group, catalogCard)).join("")}</div>`;
 }
 

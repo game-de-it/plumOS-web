@@ -64,7 +64,7 @@ const projectGroups = {
     },
     {
       repo: "plumOS-TRIMUI-S", device: "TRIMUI Model S / PowKiddy A66",
-      chip: "F1C200S", install: "sdArchive", image: "trimui", showcaseName: "TRIMUI Model S",
+      chip: "F1C200S", install: "sdArchive", image: "trimui",
       romStorage: { card: "sdCardFat" },
       fact: ["requires", ["Stock firmware v0.108", "純正ファームウェア v0.108"]],
       guides: ["docs/user/install.md", "docs/user/install.ja.md"]
