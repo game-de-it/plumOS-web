@@ -9,6 +9,7 @@ const imagerLink = '<a href="https://www.raspberrypi.com/documentation/computers
 
 const copy = {
   en: {
+    latest: "Latest releases",
     home: "Home", devices: "Device catalog", repositories: "Repository index",
     skip: "Skip to content", navigation: "Main navigation", categories: "Project categories",
     homeHeading: "Firmware for handhelds<br>and music players", photoCaption: "Running on hardware",
@@ -40,6 +41,7 @@ const copy = {
     noResults: "No matching repositories.", brandImageAlt: "Four handhelds running plumOS-RK3566"
   },
   ja: {
+    latest: "最新リリース",
     home: "トップ", devices: "機種カタログ", repositories: "リポジトリ索引",
     skip: "本文へ移動", navigation: "メインメニュー", categories: "プロジェクトの分類",
     homeHeading: "携帯ゲーム機と<br>音楽プレイヤーのCFW", photoCaption: "実機での動作",
@@ -135,6 +137,30 @@ function renderSite() {
   if (location.hash) requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
 }
 
+function releaseList() {
+  if (typeof latestReleases === "undefined") return "";
+  const projects = [...projectGroups.handhelds, ...projectGroups.music, ...projectGroups.related];
+  const dates = new Intl.DateTimeFormat(language, {
+    timeZone: "Asia/Tokyo", year: "numeric", month: "short", day: "numeric"
+  });
+  const entries = latestReleases.map(({ repo, tag, published }) => {
+    const item = projects.find(project => project.repo === repo);
+    if (!item) return "";
+    const url = repoRoot + repo + "/releases/tag/" + encodeURIComponent(tag);
+    const version = tag.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+    return `<li><a href="${url}">
+      <strong>${localized(item.name || item.device)}</strong>
+      <span class="release-version">${version}</span>
+      <time datetime="${published}">${dates.format(new Date(published))}</time>
+    </a></li>`;
+  }).join("");
+  if (!entries) return "";
+  return `<section class="shell recent-releases" id="releases" aria-labelledby="releases-title">
+    <h2 id="releases-title">${copy.latest}</h2>
+    <ul>${entries}</ul>
+  </section>`;
+}
+
 function home() {
   return `<section class="brand-hero">
     <div class="shell brand-grid">
@@ -152,6 +178,7 @@ function home() {
       </figure>
     </div>
   </section>
+  ${releaseList()}
   <nav class="shell home-sections" aria-label="${copy.categories}">
     <a href="${pageUrl("devices", language, "#music")}"><strong>${copy.music}</strong><span>Innioasis Y1 · Y2 · HIDIZS AP30</span></a>
     <a href="${pageUrl("devices", language, "#related")}"><strong>${copy.related}</strong><span>RetroS3 Watch · Playload Handheld · GAFE</span></a>
@@ -189,6 +216,7 @@ function catalog() {
     </div>
     ${categoryNav([...groups, "resources"], "catalog-nav")}
   </section>
+  ${releaseList()}
   <div class="shell">${groups.map((group) => projectSection(group, catalogCard)).join("")}</div>`;
 }
 
@@ -203,6 +231,7 @@ function repositoryIndex() {
       <img src="${assetUrl("boot")}" alt="plumOS" class="boot-screen">
     </div>
   </section>
+  ${releaseList()}
   <div class="shell">
     <form id="search" role="search">
       <label for="query">${copy.searchLabel}</label>
@@ -292,6 +321,7 @@ function setupSearch() {
   const query = document.querySelector("#query");
   const count = document.querySelector("#match-count");
   const empty = document.querySelector("#empty");
+  const releases = document.getElementById("releases");
   const entries = Object.entries(projectGroups).map(([group, items]) => ({
     section: document.getElementById(group),
     cards: items.map((item) => ({
@@ -302,6 +332,7 @@ function setupSearch() {
 
   function filterProjects() {
     const terms = normalize(query.value).trim().split(/\s+/).filter(Boolean);
+    if (releases) releases.hidden = terms.length > 0;
     let total = 0;
     for (const { section, cards } of entries) {
       let matches = 0;
