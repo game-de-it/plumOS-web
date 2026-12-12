@@ -1,6 +1,10 @@
 const projectGroups = {
   handhelds: [
     {
+      repo: "plumOS-RGDS", device: "Anbernic RG DS", chip: "RK3568", install: "sdImage", image: "rgds",
+      romStorage: { card: "sdCardFat", volume: "PLUMOS" }
+    },
+    {
       repo: "plumOS-V90S_V2", device: "POWKIDDY V90S", chip: "A133 P", install: "sdImage", image: "v90s",
       romStorage: { card: "sd1Fat", volume: "PLUMOS", secondary: "sd2Preferred" },
       fact: ["network", ["Supported USB Wi-Fi adapter", "対応するUSB Wi-Fiアダプターを使用"]]
