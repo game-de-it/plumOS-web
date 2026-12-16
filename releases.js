@@ -1,8 +1,8 @@
 const latestReleases = [
   {
     "repo": "plumOS-RK3566",
-    "published": "2026-12-13T12:21:45Z",
-    "tag": "v0.2.4"
+    "published": "2026-12-15T16:52:13Z",
+    "tag": "v0.2.5"
   },
   {
     "repo": "plumOS-RGDS",
